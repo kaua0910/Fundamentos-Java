@@ -34,6 +34,7 @@ public class Main {
             System.out.println("6 - Sair");
 
             var userInput = input.nextInt();
+            input.nextLine();
             if (userInput <1 || userInput > MenuOptions.values().length){
                 System.out.println("opcao invalida");
                 continue;
@@ -122,10 +123,11 @@ private static long requstId(){
 private static UserModel requestUserSave() throws ValidatorException {
 
         System.out.print("Informe o Nome do Usuario: ");
-        var name = input.next();
+        var name = input.nextLine();
+
         System.out.print("Informe o email do Usuario: ");
-        var email = input.next();
-        System.out.print("informe sua data de nacimento dd/MM/yyyy");
+        var email = input.nextLine();
+        System.out.print("informe sua data de nacimento dd/MM/yyyy: ");
         var birthayString = input.next();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         var birthday = parse(birthayString, formatter);
