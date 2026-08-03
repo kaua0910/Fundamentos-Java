@@ -25,4 +25,3 @@ public class Exercicio11 {
         System.out.println("esse é o maior numero: " + maiorNumero);
     }
 }
-C:\Users\USER\IdeaProjects\exercicioschatgpt
