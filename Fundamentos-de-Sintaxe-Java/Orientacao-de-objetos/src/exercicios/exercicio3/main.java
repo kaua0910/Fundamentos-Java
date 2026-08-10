@@ -10,8 +10,7 @@ public class main {      private static final Scanner input = new Scanner(System
 
        var options = -1;
 
-       do {
-           System.out.println("\nEscolha uma das opçoes: \n");
+       do { System.out.println("\nEscolha uma das opçoes: \n");
            System.out.println("1- Dar banho no pet: ");
            System.out.println("2- Abastecer a maquina com agua: ");
            System.out.println("3- Abastecer a maquina com shampoo: ");
@@ -25,23 +24,24 @@ public class main {      private static final Scanner input = new Scanner(System
            options = input.nextInt();
            input.nextLine();
 
+
            switch (options) {
 
                case 1-> petMachine.taakeShowerinAPet();
 
                    case 2 -> setWater();
 
-               case 3-> {
+               case 3->
                    setShampoo();
-               }
+
 
                case 4 -> {
                    verifywater();
                }
 
-               case 5-> {
+               case 5->
                    verifyShampoo();
-               }
+
 
                case 6-> checkIfHAsPetInMachine();
 
