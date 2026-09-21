@@ -1,0 +1,8 @@
+Dependencias adicionadas 
+
+Spring Boot DevTools Developer Tools
+Provides fast application restarts, LiveReload, and configurations for enhanced development experience.
+Spring Web Web
+Build web, including RESTful, applications using Spring MVC. Uses Apache Tomcat as the default embedded container.
+Lombok Developer Tools
+Java annotation library which helps to reduce boilerplate code.
