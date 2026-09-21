@@ -6,3 +6,39 @@ Spring Web Web
 Build web, including RESTful, applications using Spring MVC. Uses Apache Tomcat as the default embedded container.
 Lombok Developer Tools
 Java annotation library which helps to reduce boilerplate code.
+
+arquivo pom.xml é o arquivo no Spring Boot q manda nas dependencias 
+do projeto, ent ele pode adicionar ou remover dependencias
+
+o nosso trabalho vai basicamente rodar na pasta src(source|codigo_fonte)
+e ela tem a pasta main e a teste 
+
+a teste: esta ops nossos testes unitarios, ent tds os nossos
+codigos testes vao ser nela 
+
+a main tem duas pastas vinculadas, a primeira é a: resouce, q a gnt 
+coloca arquivos de configuraçao templantes e 
+arquivos statics como CSS, JS ou scripts
+
+spring.application.name=first-spring-app
+
+é essa classe q vai dar todo o inicio para o nosso projeto:
+package com.kaua.first_spring_app;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class FirstSpringAppApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(FirstSpringAppApplication.class, args);
+	}
+
+}
+é a anotaçao @SpringBootApplication é a junçao das anotaçoes:
+@Configuration:
+
+@EnableAutoConfiguration:
+
+@ComponentScan:
