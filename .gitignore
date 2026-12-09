@@ -34,3 +34,5 @@ build/
 # Sistema operacional
 .DS_Store
 Thumbs.db
+# Builds temporarios locais
+temp-build/

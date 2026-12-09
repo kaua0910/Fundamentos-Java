@@ -4,7 +4,7 @@ public class PetMachine {
 
     private boolean clean = true;
 
-    private int shampo = 10;
+    private int shampoo = 10;
 
 
     private int water = 30;
@@ -13,19 +13,22 @@ public class PetMachine {
 
 
 
-    public void taakeShowerinAPet(){
-
-        if (water < 10 || shampo < 2){
-            System.out.println("agua ou shampo insuficiente");
-        }
+    public void takeShowerInAPet(){
 
         if (this.pet == null){
             System.out.println("coloque o pet na maquina para iniciar o banho");
             return;
-            }
+        }
 
-        this.water -= 30;
-        this.shampo -= 2;
+        if (water < 10 || shampoo < 2){
+            System.out.println("agua ou shampo insuficiente");
+        return;
+        }
+
+
+
+        this.water -= 10;
+        this.shampoo -= 2;
 
 
        pet.setClean(true);
@@ -40,24 +43,24 @@ public class PetMachine {
             System.out.println("a capacitade de agua esta no maximo");
             return;
         }
-        water= Math.min(water, water + 2);
-        System.out.println("agr possuimos: "+ water+ "de agua");
+        water= Math.min(30, water + 2);
+        System.out.println("agora possuimos: "+ water+ "de agua");
     }
 
 
 
 
     public void addShampoo(){
-        if (this.shampo == 10){
-            System.out.println("a capacitade de shamppo esta no maximo");
+        if (this.shampoo == 10){
+            System.out.println("a capacidade de shampoo esta no maximo");
             return;
         }
-        shampo =  Math.min(shampo, shampo + 2);
-        System.out.println("agr possuimos: "+ shampo+ "de shampoo");
+        shampoo =  Math.min(10, shampoo + 2);
+        System.out.println("agora possuimos: "+ shampoo+ "de shampoo");
     }
 
-    public int getShampo() {
-        return shampo;
+    public int getShampoo() {
+        return shampoo;
     }
 
     public int getWater() {
@@ -73,7 +76,10 @@ public class PetMachine {
     public void setPet(Pet pet) {
 
 
-
+        if (pet == null) {
+            System.out.println("nenhum pet foi informado");
+            return;
+        }
 
         if (!this.clean){
 
@@ -93,11 +99,14 @@ public class PetMachine {
 
     public void removePet(){
         if  (this.pet == null){
-            System.out.println("n há pet na maquina ");
+            System.out.println("não há pet na maquina ");
             return;
         }
 
-        this.clean = false;
+        if (!this.pet.isClean()){
+            System.out.println("a maquina esta suja");
+            this.clean = false;
+        }
 
 
         System.out.println("o pet " + this.pet.getName() + " foi tirado da maquina");
@@ -106,10 +115,19 @@ public class PetMachine {
 
     public void washMachine(){
 
-        this.water -= 10;
-        this.shampo -= 2;
-        this.clean = true;
-        System.out.println("a maquina esta limpa");
+       if (this.clean){
+           System.out.println("a maquina ja esta limpa");
+           return;
+       }
+       else if(water >= 3 && shampoo >= 1 ){this.clean = true;
+            System.out.println("a maquina esta limpa");
+            this.water -= 3;
+            this.shampoo -= 1;
+       return;}
+        else{
+            System.out.println("a maquina n possiu os recursos necessarios");
+            return;
+        }
     }
 
 

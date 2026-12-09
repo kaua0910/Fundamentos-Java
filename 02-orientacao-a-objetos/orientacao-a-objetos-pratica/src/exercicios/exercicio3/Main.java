@@ -2,11 +2,11 @@ package exercicios.exercicio3;
 
 import java.util.Scanner;
 
-public class main {      private static final Scanner input = new Scanner(System.in);
+public class Main {      private static final Scanner input = new Scanner(System.in);
     private final static PetMachine petMachine = new PetMachine();
 
     public static void main(String[] args) {
-    input.useDelimiter("\\n");
+
 
        var options = -1;
 
@@ -27,7 +27,7 @@ public class main {      private static final Scanner input = new Scanner(System
 
            switch (options) {
 
-               case 1-> petMachine.taakeShowerinAPet();
+               case 1-> petMachine.takeShowerInAPet();
 
                    case 2 -> setWater();
 
@@ -36,7 +36,7 @@ public class main {      private static final Scanner input = new Scanner(System
 
 
                case 4 -> {
-                   verifywater();
+                   verifyWater();
                }
 
                case 5->
@@ -52,7 +52,11 @@ public class main {      private static final Scanner input = new Scanner(System
 
                case 9 -> petMachine.washMachine();
 
-               case 0-> System.exit(0);
+               case 0-> {
+                   System.out.println("Encerrando o programa...");
+                   return;
+               }
+
 
                default -> System.out.println("Opçao invalida");
            }
@@ -71,23 +75,23 @@ public class main {      private static final Scanner input = new Scanner(System
     }
 
     private static void verifyShampoo() {
-        var amout = petMachine.getShampo();
-        System.out.println("a maquina esta no momento com " + amout + "litros de shampoo");
+        var amount = petMachine.getShampoo();
+        System.out.println("a maquina esta no momento com " + amount + "litros de shampoo");
     }
-    private static void verifywater() {
-        var amout = petMachine.getWater();
-        System.out.println("a maquina esta no momento com " + amout + "litros de agua");
+    private static void verifyWater() {
+        var amount = petMachine.getWater();
+        System.out.println("a maquina esta no momento com " + amount + "litros de agua");
     }
 
     private static void checkIfHAsPetInMachine() {
-        var haspet = petMachine.hasPet();
-        System.out.println(haspet ? "tem pete na maquina" : " nao tem pete na maquina");
+        var hasPet = petMachine.hasPet();
+        System.out.println(hasPet ? "tem pete na maquina" : " nao tem pete na maquina");
     }
 
     public static void setPetInPetMachine(){
 
         String name = "";
-        while(name == null || name.isEmpty()){
+        while (name.isBlank()) {
             System.out.println("Digite o nome do pet: ");
             name = input.nextLine();
 
